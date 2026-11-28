@@ -1,6 +1,9 @@
 package com.writerstm.stream;
 
 import android.annotation.SuppressLint;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.Window;
 import android.webkit.WebChromeClient;
@@ -49,6 +52,28 @@ public class MainActivity extends AppCompatActivity {
                     android.webkit.WebResourceRequest request) {
 
                 return assetLoader.shouldInterceptRequest(request.getUrl());
+            }
+
+            // Open outside links in the user's browser instead of inside the app.
+            @Override
+            public boolean shouldOverrideUrlLoading(
+                    WebView view,
+                    android.webkit.WebResourceRequest request) {
+
+                Uri url = request.getUrl();
+                if ("appassets.androidplatform.net".equals(url.getHost())) {
+                    return false;
+                }
+
+                String scheme = url.getScheme();
+                if ("https".equals(scheme) || "http".equals(scheme)) {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, url));
+                    } catch (ActivityNotFoundException ignored) {
+                        // No browser installed.
+                    }
+                }
+                return true;
             }
         });
 

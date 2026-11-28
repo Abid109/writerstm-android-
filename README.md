@@ -1,6 +1,18 @@
 # Writerstm.stream Android App
 
-This repository packages the supplied `Writerstm.stream.html` website as a native Android WebView application.
+Writerstm Stream is a website and Android WebView app for discovering movies, TV series and anime.
+
+- Browse and search titles, and keep a watchlist.
+- See which official services offer a title ("Where to watch").
+- Play Internet Archive films that carry a public domain or Creative Commons license.
+
+The web page lives in `web/index.html`, with an identical copy in `app/src/main/assets/index.html`. Keep the two in sync.
+
+## Data sources
+
+- Title information comes from [TMDB](https://www.themoviedb.org/). This product uses the TMDB API but is not endorsed or certified by TMDB.
+- Where-to-watch availability data is provided by [JustWatch](https://www.justwatch.com/).
+- Films are played from the [Internet Archive](https://archive.org/). License labels there are set by uploaders, so check a title's rights before reusing it.
 
 ## Build APK on GitHub
 
@@ -17,6 +29,6 @@ This repository packages the supplied `Writerstm.stream.html` website as a nativ
 
 ## Important
 
-The application requires internet access because the supplied HTML loads external APIs, images, JavaScript/CDN resources, and embedded media servers.
+The application requires internet access to load title information, images, fonts and videos.
 
 The APK is a debug APK. GitHub Play Store publishing requires a properly signed release build and additional store compliance work.
